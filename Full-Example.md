@@ -1,4 +1,3 @@
-# Full Working Example
 **Scenario:** You have a subdirectory under the current directory called CustomContainer.  Inside of that folder is a Dockerfile for Postgres with Citus.  The docker file accepts two arguments (for the postgres username and postgres password), and you want to build it from code and output the messages to the console.  Finally, you want to write the exit code from the process to the console.
 
 ```
