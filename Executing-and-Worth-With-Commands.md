@@ -4,12 +4,20 @@ Once you've created a command with the CommandBuilder, executing is as easy as c
 ```
 var started = command.Start(cancellationToken);
 ```
+**-OR-**
+```
+var started = await command.StartAsync(cancellationToken);
+```
 
 # Grabbing the Exit Code
-In a future update, ExitCode will be exposed as a property on the command.  For now, it is simply returned by waiting for the command to complete.
+There are two ways to access the exit code.  The first is by calling WaitForExitAsync.  This will return the exit code once the process has ended.  The second is by accessing the ExitCode property which will be null while the process is running and will have a value after the process has terminated.
 
 ```
 var exitCode = await command.WaitForExitAsync();
+```
+**-OR-**
+```
+var exitCode = command.ExitCode; //Will be Null if the process is still executing
 ```
 
 # Processing Messages
