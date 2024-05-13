@@ -2,7 +2,7 @@
 Once you've created a command with the CommandBuilder, executing is as easy as calling Start.  The initial startup of a process happens synchronously and a true/false value is returned signaling whether the process was started successfully.
 
 ```
-var started = command.Start();
+var started = command.Start(cancellationToken);
 ```
 
 # Grabbing the Exit Code
