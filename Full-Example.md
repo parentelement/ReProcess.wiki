@@ -15,11 +15,11 @@ var cmd = CommandBuilder.Create("docker")
     .WithOutput(1000) //Only cache the last 1k messages if unprocessed
     .Build();
 
-if(cmd.Start())
+if(cmd.Start(cancellationToken))
 {
     await foreach (var msg in cmd.ReadOutputAsync(cancellationToken))
     {
-        await Console.Out.WriteLineAsync($"{msg.MessageType.ToString()}: {msg.Data}");
+        await Console.Out.WriteLineAsync($"{msg.MessageType}: {msg.Data}");
     }
 
     var exitCode = await cmd.WaitForExitAsync();
