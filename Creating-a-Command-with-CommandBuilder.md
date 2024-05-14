@@ -79,7 +79,7 @@ var command = CommandBuilder.Create("docker")
 The preceding example will execute the command and only retain the last 5 messages sent to either StdErr or StdOut.
 
 ## Setting the Working Directory
-The working directory is supplied using the .WithWorkingDirectory(...) option.  This method checks to see whether the supplied directory exists and will throw an ArgumentException if it does not.  Note that this will be changing to a DirectoryNotFound exception prior to release of the 1.0 version.
+The working directory is supplied using the .WithWorkingDirectory(...) option.  This method checks to see whether the supplied directory exists and will throw a DirectoryNotFoundException if it does not.
 
 ```
 var command = CommandBuilder.Create("docker")
